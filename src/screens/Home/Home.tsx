@@ -9,7 +9,8 @@ import { PlaceholderPresets } from "@components/QRCamera/data";
 import { useInitialClipboard, useVersionTag } from "@hooks";
 import { platform } from "@config";
 import * as S from "./styled";
-import { useEffect, useState } from "react";
+import {  useEffect, useState } from "react";
+import { CurrencySelect } from "@components/CurrencySelect";
 
 const { getIsNfcSupported } = platform;
 
@@ -43,6 +44,18 @@ export const Home = () => {
           </S.IntroText>
         </ComponentStack>
         <S.MainComponentStack>
+          <S.BoltCardComponentStack
+            direction="horizontal"
+            gapSize={4}
+            componentAs={Pressable}
+          >
+            <S.IntroText h2 weight={600}
+                         onPress={() => {
+                           navigate("/decoder");
+                         }}>
+              {t("walletMode")}
+            </S.IntroText>
+          </S.BoltCardComponentStack>
           <Button
             isRound
             size="circle"
@@ -72,6 +85,14 @@ export const Home = () => {
             <S.BoltCardImage source={require("@assets/images/bolt-card.png")} />
           </S.BoltCardComponentStack>
         </S.MainComponentStack>
+        <S.CurrencySelectComponentStack direction={"horizontal"}>
+          <S.IntroText h3 weight={600}>
+            {t("defaultCurrencyLabel")}
+          </S.IntroText>
+          <S.CurrencySelectSlot>
+            <CurrencySelect/>
+          </S.CurrencySelectSlot>
+        </S.CurrencySelectComponentStack>
         <ComponentStack gapSize={12}>
           <S.BuiltByComponentStack
             gapSize={2}

@@ -27,20 +27,18 @@ export const BaseFieldContainer = styled(View)<{
   position: relative;
   width: 100%;
   flex-direction: row;
+  align-items: center;
 `;
 
 export const ValueText = styled(Text)`
-  text-align-vertical: center;
-  padding-top: 8px;
-  align-items: center;
-  display: flex;
   flex: 1;
-  height: 100%;
-  left: ${HORIZONTAL_PADDING + DEFAULT_LEFT}px;
-  right: ${HORIZONTAL_PADDING + DEFAULT_LEFT}px;
+  padding-left: ${DEFAULT_LEFT + HORIZONTAL_PADDING}px;
+  padding-right: ${DEFAULT_LEFT + HORIZONTAL_PADDING}px;
   font-family: Poppins-Medium;
   background-color: transparent;
   font-size: 16px;
+  text-align: center;
+  text-align-vertical: center;
 `;
 
 export const BadgeContainer = styled(View)`

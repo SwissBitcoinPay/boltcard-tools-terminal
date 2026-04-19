@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef } from "react";
-import { Clipboard, getBitcoinInvoiceData } from "@utils";
+import {
+  Clipboard,
+  getBitcoinInvoiceData,
+  isLnurlOrAddress
+} from "@utils";
 import { useToast } from "react-native-toast-notifications";
 import { useTranslation } from "react-i18next";
 import { faFileInvoice } from "@fortawesome/free-solid-svg-icons";
@@ -15,34 +19,55 @@ export const useInitialClipboard = () => {
   const appState = useRef(AppState.currentState);
 
   const checkClipboard = useCallback(async () => {
-    const clipboardData = await Clipboard.getString();
+    const clipboardData = (await Clipboard.getString())?.trim() ?? "";
 
-    const {
-      isValid,
-      lightningInvoice,
-      bitcoinAddress,
-      amount,
-      label,
-      message
-    } = getBitcoinInvoiceData(clipboardData);
-
-    if (isValid) {
-      const toastId = toast.show(t("foundInvoiceClipboard"), {
+    if (isLnurlOrAddress(clipboardData)) {
+      const toastId = toast.show(t("foundLnurlClipboard"), {
         type: "info",
         // @ts-ignore
         icon: faFileInvoice,
         duration: 10000,
         onPress: () => {
           toast.hide(toastId);
-          navigate(`/invoice`, {
-            state: {
-              ...(lightningInvoice
-                ? { lightningInvoice }
-                : { bitcoinAddress, amount, label, message })
-            }
+          navigate(`/decoder`, {
+            state: { lightningRequest: clipboardData }
           });
         }
       });
+    } else {
+      const {
+        isValid,
+        lightningInvoice,
+        bitcoinAddress,
+        amount,
+        label,
+        message
+      } = getBitcoinInvoiceData(clipboardData);
+
+      if (isValid) {
+        const toastId = toast.show(t("foundInvoiceClipboard"), {
+          type: "info",
+          // @ts-ignore
+          icon: faFileInvoice,
+          duration: 10000,
+          onPress: () => {
+            toast.hide(toastId);
+            if(bitcoinAddress && !amount) {
+              navigate(`/wallet`, {
+                state: { bitcoinAddress }
+              });
+            } else {
+              navigate(`/invoice`, {
+                state: {
+                  ...(lightningInvoice
+                    ? { lightningInvoice }
+                    : { bitcoinAddress, amount, label, message })
+                }
+              });
+            }
+          }
+        });
+      }
     }
   }, [navigate, t, toast]);
 

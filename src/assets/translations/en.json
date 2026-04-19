@@ -32,15 +32,25 @@
       "scanInvoice": "Scan invoice",
       "nfcNotSupported": "NFC not supported",
       "moreAboutBoltCard": "More about BoltCard",
+      "defaultCurrencyLabel": "Default currency",
       "builtBy": "Built by",
-      "foundInvoiceClipboard": "Tap to read invoice from your clipboard"
+      "walletMode": "Scan Bolt Card",
+      "foundInvoiceClipboard": "Tap to read invoice from your clipboard",
+      "foundLnurlClipboard": "Tap to load LNURL from your clipboard"
     },
     "invoice": {
-      "tapYourBoltCard": "Tap your Bolt Card",
+      "tapYourBoltCard": "Tap your Bolt Card to pay",
+      "scanInvoice": "or scan invoice",
+      "scanInvoiceHint": "Scanning the invoice with another device will not be confirmed here.",
       "network": "Network",
+      "lightning": "Lightning",
+      "lightningTopup": "Lightning Top-Up",
+      "onchain": "Onchain",
       "label": "Label",
       "message": "Message",
       "invoiceAmount": "Invoice amount",
+      "withdrawAmount": "Top-Up amount",
+      "fiatAmount": "Fiat amount",
       "fees": "Fees",
       "requestSwap": "Request swap",
       "nextBatch": "Next batch",
@@ -50,8 +60,42 @@
       "scheduleForNextBatch": "Schedule for next batch",
       "startScanning": "Start scanning",
       "payingInvoice": "Paying invoice",
+      "topupCard": "Tap your Bolt Card to receive",
       "paid": "Paid",
-      "returnToHome": "Return to Home"
+      "received": "Received",
+      "returnToHome": "Return to Home",
+      "copiedToClipboard": "Copied Invoice to Clipboard",
+      "errors": {
+        "noAmountInvoice": "Lightning invoice has no amount",
+        "swapQuoteFailed": "Could not fetch a swap quote, please try again"
+      }
+    },
+    "wallet": {
+      "invoiceTitle": "Request invoice",
+      "withdrawTitle": "Withdraw",
+      "lnAddressTitle": "Pay to LN Address",
+      "btcAddressTitle": "Pay to BTC Address",
+      "send": "Send",
+      "receive": "Receive",
+      "tapYourBoltCard": "Tap your Bolt Card",
+      "loadingWallet": "Loading wallet",
+      "notValid": "Amount not valid",
+      "min": "Min",
+      "max": "Max",
+      "pinLimit": "PIN Limit"
+    },
+    "decoder": {
+      "showInfo": "Show card limits",
+      "hideInfo": "Hide card limits",
+      "lnAddressTitle": "Pay to LN Address",
+      "btcAddressTitle": "Pay to BTC Address",
+      "send": "Send",
+      "receive": "Receive",
+      "tapYourBoltCard": "Tap your Bolt Card",
+      "loadingWallet": "Loading wallet",
+      "min": "Min",
+      "max": "Max",
+      "pinLimit": "PIN Limit"
     }
   },
   "errors": {
